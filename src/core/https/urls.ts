@@ -7,4 +7,4 @@ export const ENDPOINTS = {
   POST_LOGIN: `${API_BASE_URL}/login`,
   POST_REGISTER: `${API_BASE_URL}/register`,
   // add more endpoints as needed
-};  
+};

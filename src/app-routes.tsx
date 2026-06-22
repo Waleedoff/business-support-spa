@@ -5,7 +5,6 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { appRoutesObj } from "./app.paths";
 // import App from "./App";
 
-
 const ExamplePage = React.lazy(() => import("./pages/checker/example-page"));
 const NotFoundPage = React.lazy(() => import("./pages/404"));
 
