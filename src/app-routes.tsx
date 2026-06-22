@@ -2,10 +2,11 @@ import React from "react";
 import { Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
-import App from "./App";
 import { appRoutesObj } from "./app.paths";
+// import App from "./App";
 
-const ExamplePage = React.lazy(() => import("./pages/user/example-page"));
+
+const ExamplePage = React.lazy(() => import("./pages/checker/example-page"));
 const NotFoundPage = React.lazy(() => import("./pages/404"));
 
 const withSuspense = (WrappedComponent: JSX.Element) => {
@@ -28,7 +29,7 @@ export function AppRouting() {
           <Route
             key="homepage"
             path={appRoutesObj.getBasePath()}
-            element={withSuspense(<App />)}
+            element={withSuspense(<ExamplePage />)}
           />
 
           <Route
