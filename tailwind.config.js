@@ -4,21 +4,21 @@ module.exports = {
   safelist: [
     {
       pattern:
-        /^(bg|text|border|ring|hover:bg|hover:text|focus:bg|focus:border|focus:ring|dark:bg)-(primary|secondary|danger|success|warning|accent|muted|white)(-\d+)?$/,
+        /^(bg|text|border|ring|hover:bg|hover:text|focus:bg|focus:border|focus:ring|dark:bg)-(primary|secondary|surface|danger|success|warning|accent|muted|white)(-\d+)?$/,
     },
   ],
   theme: {
     extend: {
       colors: {
         primary: {
-          DEFAULT: "oklch(20.8% 0.042 265.755)",
-          50: "oklch(97%   0.010 265.755)",
-          100: "oklch(93%   0.015 265.755)",
-          200: "oklch(85%   0.020 265.755)",
-          300: "oklch(70%   0.030 265.755)",
-          400: "oklch(50%   0.038 265.755)",
-          600: "oklch(16%   0.042 265.755)",
-          700: "oklch(12%   0.038 265.755)",
+          DEFAULT: "#1c2b4a",
+          50: "#eef1f7",
+          100: "#d5dcea",
+          200: "#adbbd5",
+          300: "#7e97bc",
+          400: "#5576a3",
+          600: "#16233b",
+          700: "#101a2c",
         },
         secondary: {
           DEFAULT: "#6B7280",
@@ -28,6 +28,14 @@ module.exports = {
           300: "#D1D5DB",
           400: "#9CA3AF",
           600: "#4B5563",
+        },
+        surface: {
+          DEFAULT: "#ede8de",
+          50: "#faf8f5",
+          100: "#f5f0e8",
+          200: "#ede8de",
+          300: "#e0d9cd",
+          400: "#cfc7b9",
         },
         success: {
           DEFAULT: "#059669",

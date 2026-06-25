@@ -41,6 +41,14 @@ class AppRoutes {
   getExampleByIdPageUrl(id: string): string {
     return this.getExampleByIdPagePath().replace(":id", id);
   }
+
+  getRmCodeUpdatePagePath(): string {
+    return "/maker/rm-code-update";
+  }
+
+  getRmCodeUpdatePageUrl(): string {
+    return this.getRmCodeUpdatePagePath();
+  }
 }
 
 export const appRoutesObj = AppRoutes.getInstance();

@@ -3,6 +3,7 @@ export type TapsModel = {
   title: string;
   content?: string;
   notification?: boolean;
+  icon?: React.ReactNode;
 };
 
 export type StepperProps = {

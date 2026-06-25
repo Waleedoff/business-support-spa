@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { FiHome } from "react-icons/fi";
 import { SizesEnum } from "src/core/enums/design-system.enum";
 import { TapsModel } from "src/core/types/user.type";
 
@@ -8,71 +7,52 @@ export interface TapsProps {
   tabList?: TapsModel[];
   color?: string;
   underline?: boolean;
+  activeTab?: number;
+  onTabChange?: (id: number) => void;
 }
+
 export function TabsComponent({
   size = SizesEnum.Medium,
-  color,
-  ...props
+  tabList,
+  activeTab: controlledActive,
+  onTabChange,
 }: TapsProps) {
-  const [activeTab, setActiveTab] = useState(1);
+  const [internalActive, setInternalActive] = useState(tabList?.[0]?.id ?? 1);
+  const activeTab = controlledActive ?? internalActive;
 
-  const getSize = () => {
-    switch (size) {
-      case SizesEnum.Large:
-        return "text-lg";
-      case SizesEnum.Medium:
-        return "text-base";
-      default:
-        return "text-base";
-    }
-  };
-  const getSizeIcon = () => {
-    switch (size) {
-      case SizesEnum.Large:
-        return "w-6 h-6";
-      case SizesEnum.Medium:
-        return "w-5 h-5";
-      default:
-        return "w-5 h-5";
-    }
+  const handleTabClick = (id: number) => {
+    setInternalActive(id);
+    onTabChange?.(id);
   };
 
-  const getSizeNotification = () => {
-    switch (size) {
-      case SizesEnum.Large:
-        return "w-2 h-2";
-      case SizesEnum.Medium:
-        return "w-1.5 h-1.5";
-      default:
-        return "w-1.5 h-1.5";
-    }
-  };
+  const textSize = size === SizesEnum.Large ? "text-sm" : "text-xs";
+  const iconSize = size === SizesEnum.Large ? "w-4 h-4" : "w-3.5 h-3.5";
 
   return (
-    <div className="flex gap-4 mb-4">
-      {props.tabList?.map((tab) => (
-        <button
-          key={tab.id}
-          className={`flex items-center justify-center gap-1 px-2 py-2 ${getSize()} font-bold leading-7 tracking-wide ${
-            activeTab === tab.id ? `text-${color}-500` : "text-gray-700}"
-          } ${
-            activeTab === tab.id && props.underline
-              ? `border-${color}-500 border-b-4 px-px rounded-sm`
-              : ""
-          }`}
-          onClick={() => setActiveTab(tab.id)}
-        >
-          {tab.notification ? (
-            <div className="relative">
-              <div
-                className={`absolute h-2 w-2 bottom-2 left-px ${getSizeNotification()} bg-red-600 rounded-full`}
-              ></div>
-            </div>
-          ) : null}
-          {tab.title}
-          <FiHome className={`${getSizeIcon()}`} />
-        </button>
-      ))}
+    <div className="flex items-center gap-1 flex-wrap">
+      {tabList?.map((tab) => {
+        const isActive = activeTab === tab.id;
+
+        return (
+          <button
+            key={tab.id}
+            onClick={() => handleTabClick(tab.id)}
+            className={`relative flex items-center gap-1.5 px-4 py-2 rounded font-medium leading-none transition-colors duration-150 ${textSize} ${
+              isActive
+                ? "bg-primary text-white shadow-sm"
+                : "text-secondary hover:text-primary hover:bg-primary-50"
+            }`}
+          >
+            {tab.notification && (
+              <span className="absolute top-1 end-1 w-1.5 h-1.5 bg-danger rounded-full" />
+            )}
+            {tab.icon && (
+              <span className={`${iconSize} flex-shrink-0`}>{tab.icon}</span>
+            )}
+            {tab.title}
+          </button>
+        );
+      })}
     </div>
   );
 }
